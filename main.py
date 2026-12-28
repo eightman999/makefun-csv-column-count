@@ -1,3 +1,7 @@
+# Approach: split each line on the double-quote character.
+# The pieces alternate between text outside quotes and text inside quotes,
+# starting outside. The field count is therefore one plus the number of
+# commas in the even-indexed pieces, counted with the fast bytes count method.
 import os
 
 
