@@ -2,6 +2,7 @@
 # The pieces alternate between text outside quotes and text inside quotes,
 # starting outside. The field count is therefore one plus the number of
 # commas in the even-indexed pieces, counted with the fast bytes count method.
+# Splitting the raw bytes on LF only (never splitlines) keeps every other separator character inside its line, and a doubled double-quote produces an empty inside piece, which leaves the outside/inside alternation unchanged.
 import os
 
 
