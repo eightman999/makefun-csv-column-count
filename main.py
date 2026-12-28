@@ -32,14 +32,19 @@ def write_output(output_dir, input_name, lines):
         output_file.write(contents)
 
 
+def split_input_lines(data):
+    lines = data.split(b"\n")
+    if lines and lines[-1] == b"":
+        lines.pop()
+    return lines
+
+
 def main():
     input_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
     input_name, data = read_input(input_dir)
-    lines = data.split(b"\n")
-    if lines and lines[-1] == b"":
-        lines.pop()
+    lines = split_input_lines(data)
 
     write_output(output_dir, input_name, lines)
 
